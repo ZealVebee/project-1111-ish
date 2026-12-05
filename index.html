@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6d3e1">
+<meta name="description" content="A little universe made for Saniya.">
+<title>11:11 · A Little Fairytale for Ish ♡</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked" data-scene="dawn">
+
+<!-- ============ fixed atmosphere ============ -->
+<div class="sky" aria-hidden="true">
+  <div class="sky-layer sky-dawn"></div>
+  <div class="sky-layer sky-dusk"></div>
+  <div class="sky-layer sky-night"></div>
+  <div class="sky-layer sky-ice"><div class="aurora"><span></span><span></span><span></span></div></div>
+  <div class="starfield" id="starfield"></div>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="veil" id="veil" aria-hidden="true"></div>
+
+<!-- ============ controls ============ -->
+<div class="controls" id="controls">
+  <button class="ctrl" id="themeBtn" aria-label="Switch to night" title="Day / night">
+    <svg viewBox="0 0 24 24" class="i-moon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    <svg viewBox="0 0 24 24" class="i-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+  </button>
+  <button class="ctrl" id="musicBtn" aria-label="Play music" aria-pressed="false" title="Music">
+    <svg viewBox="0 0 24 24" class="i-play"><path d="M9 17.5V5.5l10-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></svg>
+    <span class="eq"><i></i><i></i><i></i></span>
+  </button>
+  <button class="ctrl" id="ambientBtn" aria-label="Play soft ambient sounds" aria-pressed="false" title="Ambient sounds">
+    <svg viewBox="0 0 24 24"><path d="M3 12c2.5-3 4.5-3 7 0s4.5 3 7 0 3-2 4-1"/><path d="M3 17c2.5-3 4.5-3 7 0s4.5 3 7 0 3-2 4-1" opacity=".5"/><path d="M3 7c2.5-3 4.5-3 7 0s4.5 3 7 0 3-2 4-1" opacity=".5"/></svg>
+  </button>
+  <button class="ctrl" id="menuBtn" aria-label="Open chapters" aria-expanded="false" aria-controls="chapters" title="Chapters">
+    <svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg>
+  </button>
+</div>
+
+<nav class="chapters" id="chapters" aria-label="Chapters" hidden>
+  <p class="chapters-title">Chapters</p>
+  <a href="#garden"><span>I</span>Where Little Moments Bloom</a>
+  <a href="#reminders"><span>II</span>Little Reminders</a>
+  <a href="#wish"><span>III</span>11:11 — Make a Little Wish</a>
+  <a href="#compliments"><span>IV</span>Things I Hope You Never Forget</a>
+  <a href="#game"><span>V</span>A Tiny Guessing Game</a>
+  <a href="#kingdom"><span>VI</span>Her Little Frozen Kingdom</a>
+  <a href="#letter"><span>VII</span>A Little Letter For You</a>
+  <a href="#gallery"><span>VIII</span>Little Frames</a>
+  <a href="#finale"><span>IX</span>The Last Page</a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="eleven-banner" id="elevenBanner" role="status" hidden></div>
+
+<main id="story">
+
+<!-- ============ OPENING ============ -->
+<header class="opening scene" id="opening" data-scene="dawn">
+  <div class="moon" aria-hidden="true"><div class="moon-glow"></div></div>
+  <img class="opening-art" src="assets/scenes/opening.svg" alt="" aria-hidden="true">
+  <div class="opening-copy">
+    <p class="kicker reveal-in" style="--d:.2s">11 : 11 &nbsp;·&nbsp; a little fairytale</p>
+    <h1 class="title reveal-in" style="--d:.5s">For Ish <span class="heart-glyph">♡</span></h1>
+    <p class="subtitle reveal-in" style="--d:.9s">A little universe made for Saniya</p>
+    <p class="aka reveal-in" style="--d:1.3s">Also known as Decent Girl…</p>
+    <button class="btn-glow reveal-in" id="enterBtn" style="--d:1.7s">
+      <span>Enter my little universe</span>
+    </button>
+  </div>
+  <a href="#garden" class="scroll-hint" aria-label="Scroll to the garden"><span></span></a>
+</header>
+
+<!-- ============ I · SAKURA GARDEN ============ -->
+<section class="scene garden" id="garden" data-scene="dawn">
+  <div class="chapter-head">
+    <p class="chapter-no">Chapter I</p>
+    <h2>Where Little Moments Bloom</h2>
+    <p class="lede">Every blossom here is holding a little something. Tap one and see.</p>
+  </div>
+  <div class="blossom-field" id="blossomField" role="list"></div>
+  <div class="bloom-note glass" id="bloomNote" aria-live="polite">
+    <p>Pick a flower, any flower.</p>
+  </div>
+  <img class="garden-art" src="assets/scenes/garden.svg" alt="" aria-hidden="true" loading="lazy">
+</section>
+
+<!-- ============ II · REMINDERS ============ -->
+<section class="scene reminders" id="reminders" data-scene="dawn">
+  <div class="chapter-head">
+    <p class="chapter-no">Chapter II</p>
+    <h2>Little Reminders</h2>
+    <p class="lede">For whenever you need one. Tap a card to turn it over.</p>
+  </div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<!-- ============ III · 11:11 ============ -->
+<section class="scene wish" id="wish" data-scene="night">
+  <svg class="crescent" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="cg" cx=".35" cy=".4"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f3dfb8"/></radialGradient></defs><path d="M62 8a42 42 0 1 0 30 70A36 36 0 1 1 62 8Z" fill="url(#cg)"/></svg>
+  <svg class="constellation" id="constellation" viewBox="0 0 600 260" aria-hidden="true"></svg>
+
+  <div class="chapter-head on-dark">
+    <p class="chapter-no">Chapter III</p>
+    <h2>11:11 <span class="dash">—</span> Make a Little Wish</h2>
+    <p class="lede">Some wishes are written in the stars. Some are hidden in little moments.</p>
+  </div>
+
+  <button class="clock" id="clock" aria-label="Tap the 11:11 clock to make a wish">
+    <span class="clock-ring"></span>
+    <span class="clock-digits"><b>1</b><b>1</b><i>:</i><b>1</b><b>1</b></span>
+    <span class="clock-hint" id="clockHint">tap the clock</span>
+  </button>
+  <p class="clock-now" id="clockNow" aria-live="off"></p>
+
+  <div class="wish-envelope" id="wishEnvelope" hidden>
+    <button class="mini-envelope" id="miniEnvelope" aria-label="Open the wish envelope">
+      <span class="me-back"></span><span class="me-letter"></span><span class="me-front"></span><span class="me-flap"></span><span class="me-seal">✦</span>
+    </button>
+    <p class="tap-label">a letter fell from the sky · open it</p>
+  </div>
+
+  <div class="wish-message glass dark" id="wishMessage" hidden>
+    <p class="script">For you, at 11:11</p>
+    <div class="wish-text" id="wishText"></div>
+  </div>
+
+  <div class="wish-form glass dark" id="wishForm">
+    <label for="wishInput" class="script">Now, your turn</label>
+    <p class="small">Write a wish. It stays only on this device, in your browser. Nobody else can see it unless you choose to share it.</p>
+    <textarea id="wishInput" rows="3" maxlength="400" placeholder="I wish…"></textarea>
+    <div class="wish-actions">
+      <button class="btn-soft" id="sendWish">Send it to the stars</button>
+      <button class="btn-ghost" id="shareWish" hidden>Share it with him</button>
+      <button class="btn-ghost" id="clearWish" hidden>Forget it</button>
+    </div>
+    <p class="small saved" id="wishSaved" aria-live="polite"></p>
+  </div>
+  <p class="star-tip">psst — the stars up there are tappable</p>
+</section>
+
+<!-- ============ IV · COMPLIMENTS ============ -->
+<section class="scene compliments" id="compliments" data-scene="night">
+  <div class="chapter-head on-dark">
+    <p class="chapter-no">Chapter IV</p>
+    <h2>Things I Hope You Never Forget</h2>
+    <p class="lede">One at a time. No skipping ahead.</p>
+  </div>
+  <div class="compliment-stage glass dark">
+    <span class="quote-mark" aria-hidden="true">“</span>
+    <p class="compliment" id="compliment" aria-live="polite">Ready when you are.</p>
+    <div class="progress" aria-hidden="true"><span id="complimentBar"></span></div>
+    <p class="small" id="complimentCount">0 of 15 revealed</p>
+  </div>
+  <button class="btn-glow gold" id="complimentBtn"><span>Tell me another</span></button>
+</section>
+
+<!-- ============ V · GAME ============ -->
+<section class="scene game" id="game" data-scene="dusk">
+  <div class="chapter-head on-dark">
+    <p class="chapter-no">Chapter V</p>
+    <h2>A Tiny Guessing Game</h2>
+    <p class="lede">Three questions. I already know your answers. Let's see if you know mine.</p>
+  </div>
+  <div class="game-card glass dark" id="gameCard">
+    <div class="game-steps" id="gameSteps" aria-hidden="true"></div>
+    <p class="game-q" id="gameQ"></p>
+    <div class="game-options" id="gameOptions"></div>
+    <p class="game-reply" id="gameReply" aria-live="polite"></p>
+    <button class="btn-soft" id="gameNext" hidden>Next question</button>
+  </div>
+</section>
+
+<!-- ============ VI · ICE KINGDOM ============ -->
+<section class="scene kingdom" id="kingdom" data-scene="ice">
+  <div class="chapter-head on-ice">
+    <p class="chapter-no">Chapter VI</p>
+    <h2>Her Little Frozen Kingdom</h2>
+    <p class="lede">Past the garden and the stars there's a kingdom of ice. It's been waiting for its princess.</p>
+  </div>
+  <div class="kingdom-stage">
+    <img class="kingdom-art" src="assets/scenes/ice.svg" alt="An ice palace between snowy mountains under an aurora" loading="lazy">
+    <button class="crystal c1" data-i="0" aria-label="Touch the left crystal"><svg viewBox="0 0 60 140"><path class="cf" d="M30 2 L58 60 L30 138 L2 60 Z"/><path class="cl" d="M30 2 L30 138 L2 60 Z"/><path class="cs" d="M30 2 L58 60 L30 72 Z"/></svg></button>
+    <button class="crystal c2" data-i="1" aria-label="Touch the middle crystal"><svg viewBox="0 0 60 140"><path class="cf" d="M30 2 L58 60 L30 138 L2 60 Z"/><path class="cl" d="M30 2 L30 138 L2 60 Z"/><path class="cs" d="M30 2 L58 60 L30 72 Z"/></svg></button>
+    <button class="crystal c3" data-i="2" aria-label="Touch the right crystal"><svg viewBox="0 0 60 140"><path class="cf" d="M30 2 L58 60 L30 138 L2 60 Z"/><path class="cl" d="M30 2 L30 138 L2 60 Z"/><path class="cs" d="M30 2 L58 60 L30 72 Z"/></svg></button>
+    <button class="crystal secret" id="secretCrystal" aria-label="A tiny hidden crystal"><svg viewBox="0 0 60 140"><path class="cf" d="M30 2 L58 60 L30 138 L2 60 Z"/><path class="cl" d="M30 2 L30 138 L2 60 Z"/></svg></button>
+  </div>
+  <div class="crystal-note glass ice" id="crystalNote" aria-live="polite">
+    <p>Touch a crystal. Gently, it's a royal crystal.</p>
+  </div>
+  <p class="royal-decree" id="decree" hidden>By royal decree, Saniya is the princess of this little universe.</p>
+</section>
+
+<!-- ============ VII · LETTER ============ -->
+<section class="scene letter" id="letter" data-scene="dawn">
+  <div class="chapter-head">
+    <p class="chapter-no">Chapter VII</p>
+    <h2>A Little Letter For You</h2>
+    <p class="lede">Sealed with something very soft.</p>
+  </div>
+  <div class="envelope-wrap" id="envelopeWrap">
+    <button class="envelope" id="envelope" aria-label="Open the letter">
+      <span class="env-back"></span>
+      <span class="env-paper"><span class="paper-lines"></span></span>
+      <span class="env-front"></span>
+      <span class="env-flap"></span>
+      <span class="env-seal">♡</span>
+    </button>
+    <p class="tap-label dark-text" id="envelopeHint">tap to open</p>
+  </div>
+  <article class="paper" id="paper" hidden>
+    <div class="paper-inner" id="paperText"></div>
+    <button class="btn-ghost dark-text" id="skipType">Show it all</button>
+  </article>
+</section>
+
+<!-- ============ VIII · GALLERY ============ -->
+<section class="scene gallery" id="gallery" data-scene="dawn">
+  <div class="chapter-head">
+    <p class="chapter-no">Chapter VIII</p>
+    <h2>Little Frames</h2>
+    <p class="lede" id="galleryLede">A few frames, saved for our pictures.</p>
+  </div>
+  <div class="frames" id="frames"></div>
+</section>
+
+<!-- ============ IX · FINALE ============ -->
+<section class="scene finale" id="finale" data-scene="night">
+  <img class="finale-art" src="assets/scenes/finale.svg" alt="" aria-hidden="true" loading="lazy">
+  <svg class="bridge" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
+    <path id="bridgePath" d="M150 330 C 300 60, 700 40, 860 300" />
+  </svg>
+  <div class="finale-copy">
+    <p class="finale-1" id="finale1"></p>
+    <p class="finale-2" id="finale2"></p>
+    <div class="finale-heart" aria-hidden="true">
+      <svg viewBox="0 0 100 90"><path d="M50 84 C 20 62, 4 44, 4 27 A 22 22 0 0 1 50 16 A 22 22 0 0 1 96 27 C 96 44, 80 62, 50 84 Z"/></svg>
+    </div>
+    <button class="btn-glow" id="finaleBtn"><span></span></button>
+  </div>
+  <div class="closing" id="closing" hidden>
+    <p id="closingText"></p>
+    <button class="btn-ghost" id="replayBtn">Start the fairytale again</button>
+  </div>
+  <footer class="footer">Made with affection, just for you · 11:11</footer>
+</section>
+
+</main>
+
+<script src="js/content.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
